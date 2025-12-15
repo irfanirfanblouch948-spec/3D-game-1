@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Water Island Game</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    canvas { display: block; }
+  </style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/controls/OrbitControls.js"></script>
+<script>
+  // Scene
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x87ceeb); // blue sky// Camera const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000); camera.position.set(0, 10, 20);
+
+// Renderer const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(window.innerWidth, window.innerHeight); document.body.appendChild(renderer.domElement);
+
+// Controls const controls = new THREE.OrbitControls(camera, renderer.domElement);
+
+// Light const light = new THREE.DirectionalLight(0xffffff, 1); light.position.set(10, 20, 10); scene.add(light); scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+// Water (simple plane) const waterGeo = new THREE.PlaneGeometry(200, 200); const waterMat = new THREE.MeshPhongMaterial({ color: 0x1e90ff, transparent: true, opacity: 0.8 }); const water = new THREE.Mesh(waterGeo, waterMat); water.rotation.x = -Math.PI / 2; scene.add(water);
+
+// Island / Rocks ("draft" style blocks) const rockMat = new THREE.MeshStandardMaterial({ color: 0x8b7765 }); for (let i = 0; i < 30; i++) { const rockGeo = new THREE.BoxGeometry( Math.random() * 2 + 1, Math.random() * 2 + 1, Math.random() * 2 + 1 ); const rock = new THREE.Mesh(rockGeo, rockMat); rock.position.set( (Math.random() - 0.5) * 40, rock.geometry.parameters.height / 2, (Math.random() - 0.5) * 40 ); scene.add(rock); }
+
+// Animate function animate() { requestAnimationFrame(animate); renderer.render(scene, camera); } animate();
+
+// Resize window.addEventListener('resize', () => { camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight); }); </script>
+
+</body>
+</html>
